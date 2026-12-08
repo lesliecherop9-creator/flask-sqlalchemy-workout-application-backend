@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Pipenv
+# Keep Pipfile and Pipfile.lock!
+
+# Flask database
+instance/
+*.db
+
+# Environment variables
+.env
