@@ -12,13 +12,13 @@ with app.app_context():
     Exercise.query.delete()
 
     # Create exercises
-    RomanianDeadlift = Exercise(
+    romanian_deadlift = Exercise(
         name="Romanian Deadlift",
         category="Glutes",
-        equipment_needed=False
+        equipment_needed=True
     )
 
-    Deadbugs = Exercise(
+    deadbugs = Exercise(
         name="Deadbugs",
         category="Core",
         equipment_needed=False
@@ -31,7 +31,7 @@ with app.app_context():
     )
 
     # Add exercises to database
-    db.session.add_all([RomanianDeadlift, Deadbugs, hip_thrust])
+    db.session.add_all([romanian_deadlift, deadbugs, hip_thrust])
     db.session.commit()
 
     # Create a workout
@@ -45,16 +45,16 @@ with app.app_context():
     db.session.commit()
 
     # Connect exercises to workout
-    workout_RomanianDeadlift = WorkoutExercise(
+    workout_romanian_deadlift = WorkoutExercise(
         workout_id=workout.id,
-        exercise_id=.id,
+        exercise_id=romanian_deadlift.id,
         sets=3,
         reps=12
     )
 
-    workout_Deadbugs = WorkoutExercise(
+    workout_deadbugs = WorkoutExercise(
         workout_id=workout.id,
-        exercise_id=Deadbugs.id,
+        exercise_id=deadbugs.id,
         sets=3,
         reps=10
     )
@@ -67,8 +67,8 @@ with app.app_context():
     )
 
     db.session.add_all([
-        workout_RomanianDeadlift,
-        workout_Deadbugs,
+        workout_romanian_deadlift,
+        workout_deadbugs,
         workout_hip_thrust
     ])
 
