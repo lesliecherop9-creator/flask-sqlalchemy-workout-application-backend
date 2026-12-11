@@ -5,14 +5,27 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
+ENV/
 env/
 
 # Pipenv
 # Keep Pipfile and Pipfile.lock!
 
-# Flask database
+# Flask instance data
 instance/
+
+# SQLite databases
 *.db
+*.sqlite
+*.sqlite3
 
 # Environment variables
 .env
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

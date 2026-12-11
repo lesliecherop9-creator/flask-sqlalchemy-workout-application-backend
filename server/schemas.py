@@ -6,10 +6,8 @@ from marshmallow import Schema, fields, validate
 
 class ExerciseSchema(Schema):
 
-    # The database generates the ID, so it is only included when returning data.
     id = fields.Int(dump_only=True)
 
-    # Exercise name must be provided and cannot be empty.
     name = fields.Str(
         required=True,
         validate=validate.Length(min=1)
@@ -20,42 +18,22 @@ class ExerciseSchema(Schema):
     equipment_needed = fields.Bool(required=True)
 
 
-# Schema for one exercise
-exercise_schema = ExerciseSchema()
+# WORKOUT SUMMARY SCHEMA
+# Used when returning workouts associated with an exercise.
 
-# Schema for multiple exercises
-exercises_schema = ExerciseSchema(many=True)
-
-
-# WORKOUT SCHEMA
-# This schema validates workout data and converts Workout objects into JSON.
-
-class WorkoutSchema(Schema):
+class WorkoutSummarySchema(Schema):
 
     id = fields.Int(dump_only=True)
 
-    date = fields.Date(required=True)
+    date = fields.Date()
 
-    # Workout duration must be at least one minute.
-    duration_minutes = fields.Int(
-        required=True,
-        validate=validate.Range(min=1)
-    )
+    duration_minutes = fields.Int()
 
-    # Notes are optional.
     notes = fields.Str(allow_none=True)
 
 
-# Schema for one workout
-workout_schema = WorkoutSchema()
-
-# Schema for multiple workouts
-workouts_schema = WorkoutSchema(many=True)
-
-
 # WORKOUT EXERCISE SCHEMA
-# This schema validates the information connecting workouts and exercises.
-# It also stores the sets, reps and duration for each exercise.
+# Contains information about the connection between workouts and exercises.
 
 class WorkoutExerciseSchema(Schema):
 
@@ -65,7 +43,6 @@ class WorkoutExerciseSchema(Schema):
 
     exercise_id = fields.Int(required=True)
 
-    # These values are optional, but if provided, must be greater than zero.
     reps = fields.Int(
         allow_none=True,
         validate=validate.Range(min=1)
@@ -82,8 +59,81 @@ class WorkoutExerciseSchema(Schema):
     )
 
 
-# Schema for one workout-exercise record
-workout_exercise_schema = WorkoutExerciseSchema()
+# WORKOUT EXERCISE DETAIL SCHEMA
+# Used when returning a workout with its associated exercises.
 
-# Schema for multiple workout-exercise records
+class WorkoutExerciseDetailSchema(Schema):
+
+    id = fields.Int()
+
+    exercise = fields.Nested(ExerciseSchema)
+
+    reps = fields.Int(allow_none=True)
+
+    sets = fields.Int(allow_none=True)
+
+    duration_seconds = fields.Int(allow_none=True)
+
+
+# EXERCISE WORKOUT DETAIL SCHEMA
+# Used when returning an exercise with its associated workouts.
+
+class ExerciseWorkoutDetailSchema(Schema):
+
+    id = fields.Int()
+
+    workout = fields.Nested(WorkoutSummarySchema)
+
+    reps = fields.Int(allow_none=True)
+
+    sets = fields.Int(allow_none=True)
+
+    duration_seconds = fields.Int(allow_none=True)
+
+
+# WORKOUT DETAIL SCHEMA
+
+class WorkoutSchema(Schema):
+
+    id = fields.Int(dump_only=True)
+
+    date = fields.Date(required=True)
+
+    duration_minutes = fields.Int(
+        required=True,
+        validate=validate.Range(min=1)
+    )
+
+    notes = fields.Str(allow_none=True)
+
+    workout_exercises = fields.Nested(
+        WorkoutExerciseDetailSchema,
+        many=True,
+        dump_only=True
+    )
+
+
+# EXERCISE DETAIL SCHEMA
+
+class ExerciseDetailSchema(ExerciseSchema):
+
+    workout_exercises = fields.Nested(
+        ExerciseWorkoutDetailSchema,
+        many=True,
+        dump_only=True
+    )
+
+
+# SCHEMA INSTANCES
+
+exercise_schema = ExerciseSchema()
+exercises_schema = ExerciseSchema(many=True)
+
+exercise_detail_schema = ExerciseDetailSchema()
+exercises_detail_schema = ExerciseDetailSchema(many=True)
+
+workout_schema = WorkoutSchema()
+workouts_schema = WorkoutSchema(many=True)
+
+workout_exercise_schema = WorkoutExerciseSchema()
 workout_exercises_schema = WorkoutExerciseSchema(many=True)
