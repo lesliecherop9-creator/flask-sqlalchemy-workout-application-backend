@@ -6,6 +6,13 @@ __pycache__/
 .venv/
 venv/
 ENV/
+env/
+
+# Pipenv
+# Keep Pipfile and Pipfile.lock!
+
+# Flask instance data
+instance/
 
 # SQLite databases
 *.db
