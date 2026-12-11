@@ -30,15 +30,18 @@ class Exercise(db.Model):
     # for a given exercise.
     # back_populates specifies the corresponding relationship
     # in the WorkoutExercise model, enabling access from both sides.
+    #
+    # cascade deletes associated workout_exercises when an exercise is deleted.
     workout_exercises = db.relationship(
         "WorkoutExercise",
-        back_populates="exercise"
+        back_populates="exercise",
+        cascade="all, delete-orphan"
     )
 
     # Validation of exercise name
     @validates("name")
     def validate_name(self, key, name):
-        if not name.strip():
+        if not isinstance(name, str) or not name.strip():
             raise ValueError("Exercise name cannot be empty")
         return name
 
@@ -58,9 +61,12 @@ class Workout(db.Model):
 
     # Relationship between workouts and workout_exercises.
     # This allows us to access all workout_exercises associated with a workout.
+    #
+    # cascade deletes associated workout_exercises when a workout is deleted.
     workout_exercises = db.relationship(
         "WorkoutExercise",
-        back_populates="workout"
+        back_populates="workout",
+        cascade="all, delete-orphan"
     )
 
     # Validation of workout duration
@@ -118,8 +124,6 @@ class WorkoutExercise(db.Model):
         if value is not None and value <= 0:
             raise ValueError(f"{key} must be greater than zero")
         return value
-
-
 
 
 # primary_key=True gives each row a unique ID.

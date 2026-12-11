@@ -31,7 +31,12 @@ with app.app_context():
     )
 
     # Add exercises to database
-    db.session.add_all([romanian_deadlift, deadbugs, hip_thrust])
+    db.session.add_all([
+        romanian_deadlift,
+        deadbugs,
+        hip_thrust
+    ])
+
     db.session.commit()
 
     # Create a workout
